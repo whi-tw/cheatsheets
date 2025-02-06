@@ -1,0 +1,9 @@
+---
+tags: [shell]
+---
+# To search for something with a regex
+pcregrep 'resource ".*" ".*policy.*" {$' *.tf
+
+# To extract a capture group from a regex
+git stash list | pcregrep -o1 'stash@{(\d+)}'           # extract the first capture group
+git stash list | pcregrep -o2 'stash@{(\d+)}.*on (.*):' # extract the second capture group
